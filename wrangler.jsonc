@@ -1,0 +1,7 @@
+{
+  // Cloudflare Pages: a static site built into ./out
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wonder-recordings",
+  "compatibility_date": "2026-11-01",
+  "pages_build_output_dir": "./out"
+}

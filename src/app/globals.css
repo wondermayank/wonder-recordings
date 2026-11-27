@@ -1,0 +1,71 @@
+/* Layer order: Tailwind utilities always win over the clay layer, clay wins over Tailwind's base reset. */
+@layer theme, base, clay, components, utilities;
+@import "tailwindcss";
+@import "./clay.css";
+
+/*
+ * Wonder Recordings design tokens: the ThunderStudy clay system.
+ * The real values (light + dark) live in clay.css as --canvas, --surface, --ink, --primary and so on.
+ * These Tailwind tokens only point at them, so every utility class (bg-primary, text-ink, border-line...)
+ * follows the fixed light/dark theme.
+ */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-active);
+  --color-primary-strong: var(--primary);
+  --color-primary-light: var(--primary-soft);
+  --color-primary-surface: color-mix(in srgb, var(--primary-soft) 55%, var(--surface));
+  --color-on-primary: var(--on-primary);
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--canvas-deep);
+  --color-line: var(--hairline-strong);
+  --color-ink: var(--ink);
+  --color-body: var(--body-c);
+  --color-muted: var(--muted);
+  --color-faint: var(--muted);
+
+  --color-danger: var(--error);
+  --color-danger-light: color-mix(in srgb, var(--error) 14%, transparent);
+  --color-warn: color-mix(in srgb, var(--warning) 65%, var(--ink));
+  --color-warn-light: color-mix(in srgb, var(--warning) 18%, transparent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-stage: #1A1730;
+  --color-scrim: var(--scrim);
+
+  --radius-card: 24px;
+  --radius-panel: 20px;
+  --radius-control: 999px;
+  --radius-chip: 14px;
+
+  --shadow-card: var(--e-md);
+  --shadow-float: var(--e-lg);
+}
+
+:root {
+  --font: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@keyframes ck-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.ck-pulse {
+  animation: ck-pulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ck-pulse {
+    animation: none;
+  }
+}
